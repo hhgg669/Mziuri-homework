@@ -1,4 +1,4 @@
-import { CORE_CONCEPTS } from "./data";
+import { CORE_CONCEPTS, EXAMPLES } from "./data";
 import CoreConcept from "./components/CoreConcept";
 import Header from "./components/Header";
 import TabButton from "./components/TabButton";
@@ -6,9 +6,7 @@ import TabButton from "./components/TabButton";
 import { useState } from "react";
 
 function App() {
-  const [selectedTopic, setSelectedTopic] = useState(
-    "Please choose a selected topic",
-  );
+  const [selectedTopic, setSelectedTopic] = useState();
 
   function handleClick(value) {
     setSelectedTopic(value);
@@ -32,14 +30,29 @@ function App() {
           <h2>Examples</h2>
           <menu>
             <TabButton onSelect={() => handleClick("components")}>
-              components
+              Components
             </TabButton>
-            <TabButton onSelect={() => handleClick("jsx")}>jsx</TabButton>
-            <TabButton onSelect={() => handleClick("props")}>props</TabButton>
-            <TabButton onSelect={() => handleClick("state")}>state</TabButton>
+            <TabButton onSelect={() => handleClick("jsx")}>JSX</TabButton>
+            <TabButton onSelect={() => handleClick("props")}>Props</TabButton>
+            <TabButton onSelect={() => handleClick("state")}>State</TabButton>
           </menu>
         </section>
-        {selectedTopic}
+
+        <p>PLease Choose A Topic...</p>
+
+        <div id="tab-content">
+          <h3>{EXAMPLES[selectedTopic]?.title || "Please choose a topic"}</h3>
+          <p>
+            {EXAMPLES[selectedTopic]?.description ||
+              "Description Will be shown here"}
+          </p>
+          <pre>
+            <code>
+              {EXAMPLES[selectedTopic]?.code ||
+                "Example Code Will be shown here"}
+            </code>
+          </pre>
+        </div>
       </main>
     </div>
   );
