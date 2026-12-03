@@ -6,13 +6,20 @@ import { useState } from "react";
 //უნდა გამოვიყენოთ
 //useState
 //onClick event
-
 export default function Pet({ name, image }) {
+  const [isAdopted, setIsAdopted] = useState(false);
+
+  function handleAdopt() {
+    setIsAdopted(true || false);
+  }
+
   return (
     <div className="pet-card">
       <img src={image} alt={name} />
       <h2>{name}</h2>
-      <button>Adopt</button>
+      <button onClick={handleAdopt} disabled={isAdopted}>
+        {isAdopted ? "Adopted" : "Adopt"}
+      </button>{" "}
     </div>
   );
 }
