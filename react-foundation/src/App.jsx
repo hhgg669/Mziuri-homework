@@ -6,7 +6,7 @@ import TabButton from "./components/TabButton";
 import { useState } from "react";
 
 function App() {
-  const [selectedTopic, setSelectedTopic] = useState();
+  const [selectedTopic, setSelectedTopic] = useState("components");
 
   function handleClick(value) {
     setSelectedTopic(value);
@@ -41,16 +41,10 @@ function App() {
         <p>PLease Choose A Topic...</p>
 
         <div id="tab-content">
-          <h3>{EXAMPLES[selectedTopic]?.title || "Please choose a topic"}</h3>
-          <p>
-            {EXAMPLES[selectedTopic]?.description ||
-              "Description Will be shown here"}
-          </p>
+          <h3>{EXAMPLES[selectedTopic].title}</h3>
+          <p>{EXAMPLES[selectedTopic].description}</p>
           <pre>
-            <code>
-              {EXAMPLES[selectedTopic]?.code ||
-                "Example Code Will be shown here"}
-            </code>
+            <code>{EXAMPLES[selectedTopic].code}</code>
           </pre>
         </div>
       </main>
