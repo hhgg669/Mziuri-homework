@@ -28,6 +28,12 @@ export const CORE_CONCEPTS = [
     description:
       "React-managed data which, when changed, causes the component to re-render & the UI to update.",
   },
+  {
+    image: stateImg,
+    title: "Prop Drilling",
+    description:
+      "Passing data through multiple levels of components can become cumbersome and error-prone.",
+  },
 ];
 
 export const EXAMPLES = {
