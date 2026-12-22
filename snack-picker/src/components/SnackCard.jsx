@@ -5,9 +5,11 @@ export default function SnackCard({ snack, isSelected, onSelect }) {
       <h3>{snack.name}</h3>
       <p>{snack.price} ₾</p>
 
-      {/* {conditional rendering-ის დახმარებით გამოვიტანოთ ან ღილაკი თუ გვაქ გაყიდვაში სნექი  ან ტექსტი "sold out"} */}
-      <button onClick={onSelect}>Choose</button>
-      <p className="sold-out">Sold out</p>
+      {snack.inStock ? (
+        <button onClick={() => onSelect(snack)}>Choose</button>
+      ) : (
+        <p className="sold-out">Sold Out</p>
+      )}
     </div>
   );
 }
